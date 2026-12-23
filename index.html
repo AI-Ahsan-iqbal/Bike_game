@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Speed Racing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Speed Racing game view"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-left">
+      <div class="pill"><span class="coin-icon">$</span><span id="coin-count">0</span></div>
+      <div class="pill">
+        <svg class="trophy" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v2h4v3c0 3-2 5-4.6 5.200-.8 1.6-2.100 2.700-3.900 3.100V19h3v3H7.500v-3h3v-2.700c-1.800-.4-3.100-1.500-3.900-3.100C4 13 2 11 2 8V5h4zm0 4H4v1c0 1.500.8 2.600 2 3zm12 0v4c1.200-.4 2-1.500 2-3V7z"/></svg>
+        <span id="position">5</span><small id="position-total">/5</small>
+      </div>
+      <canvas id="minimap" width="200" height="170" aria-label="Track map"></canvas>
+    </div>
+
+    <div id="hud-center">
+      <canvas id="speedo" width="340" height="200" aria-label="Speedometer"></canvas>
+      <div id="progress"><div id="progress-fill"></div><span id="progress-text">0%</span></div>
+    </div>
+
+    <div id="hud-right">
+      <div class="lap-box"><small>LAP</small><span id="lap">1/3</span></div>
+      <button class="square sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M15 8.500c2 2 2 5 0 7M18 5.500c3.500 3.500 3.500 9.500 0 13"/><path class="cross" d="M15 9l6 6M21 9l-6 6"/></svg></button>
+      <button id="btn-pause" class="square" aria-label="Pause"><i></i><i></i></button>
+    </div>
+
+    <div id="controls-left">
+      <button class="ctrl steer" data-key="left" aria-label="Steer left"><span class="arrow left"></span><b>LEFT</b></button>
+      <button class="ctrl steer" data-key="right" aria-label="Steer right"><span class="arrow right"></span><b>RIGHT</b></button>
+    </div>
+
+    <div id="controls-right">
+      <button class="ctrl brake" data-key="brake" aria-label="Brake">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.500"/><rect x="8" y="8" width="8" height="8" rx="1.500"/></svg>
+        <b>BRAKE</b>
+      </button>
+      <button class="ctrl nitro" data-key="nitro" aria-label="Nitro and accelerate">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1 4 14h6l-1 9 10-14h-6z"/></svg>
+        <b>NITRO</b>
+      </button>
+    </div>
+  </div>
+
+  <div id="countdown" class="hidden" aria-live="assertive"></div>
+  <div id="toast" class="hidden"></div>
+
+  <section id="screen-start" class="screen">
+    <button class="square sound corner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M15 8.500c2 2 2 5 0 7M18 5.500c3.500 3.500 3.500 9.500 0 13"/><path class="cross" d="M15 9l6 6M21 9l-6 6"/></svg></button>
+    <h1><span>SPEED</span><span>RACING</span></h1>
+    <p class="tag">Motorcycle Racing Game</p>
+    <button id="btn-play" class="big">PLAY</button>
+    <p class="help">A / D or ← → steer · W / ↑ accelerate · S / ↓ brake · Space nitro · Esc pause · M sound<br>On touch screens the throttle is automatic.</p>
+  </section>
+
+  <section id="screen-tracks" class="screen hidden">
+    <h2>SELECT TRACK</h2>
+    <div id="track-list"></div>
+    <button id="btn-back" class="alt">BACK</button>
+  </section>
+
+  <section id="screen-pause" class="screen hidden">
+    <h2>PAUSED</h2>
+    <button id="btn-resume" class="big">RESUME</button>
+    <button id="btn-restart-pause" class="alt">RESTART RACE</button>
+    <button id="btn-menu-pause" class="alt">TRACK MENU</button>
+  </section>
+
+  <section id="screen-result" class="screen hidden">
+    <h2 id="result-title">YOU WIN!</h2>
+    <p id="result-sub"></p>
+    <ol id="result-list"></ol>
+    <div class="row">
+      <button id="btn-restart" class="big">RESTART RACE</button>
+      <button id="btn-next" class="big green hidden">NEXT TRACK</button>
+      <button id="btn-menu" class="alt">TRACK MENU</button>
+    </div>
+  </section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
